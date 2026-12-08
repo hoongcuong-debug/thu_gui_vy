@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thư cho Vy</title>
+<meta name="claude:search" content="An interactive birthday letter page: a cream envelope sealed with burgundy wax sits on a deep red velvet background. Tapping the seal opens the envelope so a scalloped letter card and two photobooth strips slide out; tapping each opens the full letter or the photobooth print. Like a digital greeting card or e-invitation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender, private, a small gift opened at night.
+   IDEA: a real sealed envelope on velvet: wax seal, flap, letter and photo strips inside.
+   PICTURE: the envelope itself, centred, about half the screen.
+   COLOUR and TYPE: burgundy velvet (from the letter), cream paper, wax wine; Dancing Script hand notes.
+   LAYOUT: one scene, three states (sealed, open, viewing); a Back pill bottom-left. */
+:root{color-scheme:light dark;--wine:#6a1219;--wine2:#4a0c12;--paper:#f6f1e8;--ink:#fbf3ea}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color:var(--ink);font:16px/1.5 "Dancing Script",cursive;overflow:hidden;background:#4b1518 url(img/bg.jpg) center/cover no-repeat;-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(40,6,8,0) 35%,rgba(30,4,6,.55) 100%);pointer-events:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+button:focus-visible{outline:2px solid #f3d9b0;outline-offset:4px;border-radius:10px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.scene{position:fixed;inset:0;display:grid;place-items:center;padding:16px}
+.stack{display:flex;flex-direction:column;align-items:center;gap:clamp(14px,3vh,26px);transition:transform .9s cubic-bezier(.6,.05,.25,1)}
+.say{margin:0;text-align:center;font:500 italic clamp(20px,3.4vw,28px)/1.2 "Playfair Display",serif;text-shadow:0 2px 10px rgba(0,0,0,.35);transition:opacity .5s}
+.tip{margin:0;font-size:clamp(17px,2.6vw,22px);opacity:.92;text-shadow:0 2px 8px rgba(0,0,0,.4);transition:opacity .5s}
+body.open .say,body.open .tip{opacity:0;pointer-events:none}
+body.open .stack{transform:translateY(clamp(80px,17vh,170px))}
+
+.env{position:relative;width:min(520px,86vw);aspect-ratio:3/2;perspective:1400px;filter:drop-shadow(0 22px 30px rgba(20,0,0,.45))}
+.back{position:absolute;inset:0;border-radius:6px;background:linear-gradient(#e9e1d3,#f3ede2 60%)}
+.inner{position:absolute;inset:0;clip-path:inset(-400% 0 0 0);z-index:2}
+.peek{position:absolute;bottom:4%;transition:transform .9s cubic-bezier(.3,.7,.2,1) .35s,filter .3s}
+.peek img{display:block;width:100%;border-radius:2px}
+.card{left:6%;width:54%;transform:translateY(6%) rotate(-3deg);z-index:2}
+.card img{filter:drop-shadow(0 6px 10px rgba(60,10,10,.3))}
+.s0{left:60%;width:16%;transform:translateY(12%) rotate(6deg);z-index:1}
+.s1{left:77%;width:16%;transform:translateY(14%) rotate(12deg);z-index:1}
+.peek.s0 img,.peek.s1 img{box-shadow:0 6px 14px rgba(40,0,0,.35)}
+body.open .card{transform:translateY(-50%) rotate(-3deg)}
+body.open .s0{transform:translateY(-52%) rotate(6deg);transition-delay:.5s}
+body.open .s1{transform:translateY(-44%) rotate(12deg);transition-delay:.6s}
+body.open .peek:hover{filter:brightness(1.05)}
+.peek{pointer-events:none}
+body.ready .peek{pointer-events:auto}
+.front{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.flap{position:absolute;left:0;top:0;width:100%;height:62%;z-index:4;transform-origin:50% 0;transition:transform .7s cubic-bezier(.5,0,.3,1),z-index 0s .35s}
+.flap svg{display:block;width:100%;height:100%;overflow:visible}
+body.open .flap{transform:rotateX(180deg);z-index:1}
+.seal{position:absolute;left:50%;top:58%;width:clamp(64px,16%,86px);aspect-ratio:1;translate:-50% -50%;z-index:5;transition:top .6s,transform .3s;animation:beat 2.4s ease-in-out infinite}
+.seal:hover{transform:scale(1.06)}
+body.open .seal{top:72%;animation:none}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+
+.hint{position:absolute;font-size:clamp(14px,2.4vw,19px);line-height:1.1;white-space:nowrap;opacity:0;transition:opacity .6s .9s;pointer-events:none;text-shadow:0 1px 6px rgba(0,0,0,.45)}
+.hint svg{position:absolute;width:56px;height:34px;overflow:visible}
+.hint path{fill:none;stroke:var(--ink);stroke-width:1.3;stroke-linecap:round}
+body.open .hint{opacity:1}
+.h1{left:-4%;top:-58%;transform:translateX(-60%)}
+.h1 svg{left:70%;top:62%}
+.h2{right:-2%;top:-62%;transform:translateX(50%)}
+.h2 svg{right:60%;top:64%}
+.h3{left:-2%;top:104%}
+.h3 svg{left:100%;top:-30px}
+@media(max-width:600px){.h1{left:0;transform:none;top:-66%}.h1 svg{left:30%}.h2{right:0;transform:none;top:-70%}.h2 svg{right:40%}}
+</style>
+<main class="scene" id="scene">
+  <div class="stack" id="stack">
+    <p class="say">Cốc cốc cốc, có thư cho Vy nè!</p>
+    <div class="env" id="env">
+      <div class="back"></div>
+      <div class="inner">
+        <button class="peek card" data-go="letter" aria-label="Mở lá thư"><img src="img/card.png" alt="Lá thư chúc mừng sinh nhật"></button>
+        <button class="peek s0" data-go="photo" aria-label="Xem ảnh photobooth"><img src="img/strip_0.jpg" alt="Dải ảnh photobooth"></button>
+        <button class="peek s1" data-go="photo" aria-label="Xem ảnh photobooth"><img src="img/strip_1.jpg" alt="Dải ảnh photobooth"></button>
+      </div>
+      <svg class="front" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#f4eee3"/><stop offset="1" stop-color="#e6dccb"/></linearGradient>
+          <linearGradient id="gr" x1="1" x2="0"><stop offset="0" stop-color="#f4eee3"/><stop offset="1" stop-color="#e3d8c6"/></linearGradient>
+          <linearGradient id="gb" y1="1" y2="0" x1="0" x2="0"><stop offset="0" stop-color="#faf6ee"/><stop offset="1" stop-color="#ebe2d2"/></linearGradient>
+        </defs>
+        <path d="M0 0 L148 108 L0 200Z" fill="url(#gl)"/>
+        <path d="M300 0 L152 108 L300 200Z" fill="url(#gr)"/>
+        <path d="M0 200 L150 92 L300 200Z" fill="url(#gb)" stroke="#d8ccb7" stroke-width=".6"/>
+      </svg>
+      <div class="flap" id="flap" aria-hidden="true">
+        <svg viewBox="0 0 300 124" preserveAspectRatio="none">
+          <defs><linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efe8db"/><stop offset="1" stop-color="#fbf8f1"/></linearGradient></defs>
+          <path d="M0 0 H300 L156 120 Q150 125 144 120Z" fill="url(#gf)" stroke="#d6c9b3" stroke-width=".6"/>
+        </svg>
+      </div>
+      <button class="seal" id="seal" aria-label="Mở thư">
+        <svg viewBox="0 0 100 100" width="100%" height="100%">
+          <defs>
+            <radialGradient id="wx" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#9b2a33"/><stop offset=".55" stop-color="#6a1219"/><stop offset="1" stop-color="#3d070c"/></radialGradient>
+            <radialGradient id="wi" cx="60%" cy="65%" r="70%"><stop offset="0" stop-color="#7b1a22"/><stop offset="1" stop-color="#4d0b11"/></radialGradient>
+          </defs>
+          <path d="M50 3c8 0 12 5 19 6s13 5 16 12 9 12 9 20-4 13-4 20-6 14-13 18-13 6-20 8-15 1-21-3-14-6-18-13-6-12-7-19 1-14 3-21 7-11 13-16 13-5 23-12z" fill="url(#wx)"/>
+          <circle cx="50" cy="51" r="30" fill="url(#wi)" stroke="#8f2a31" stroke-width="2"/>
+          <circle cx="50" cy="51" r="25" fill="none" stroke="#3a060b" stroke-width="1" opacity=".6"/>
+          <g fill="none" stroke="#a7464c" stroke-width="1.4" stroke-linecap="round" opacity=".9">
+            <path d="M30 60c-2-10 2-18 9-23M33 66c4 3 9 4 13 3M70 60c2-10-2-18-9-23M67 66c-4 3-9 4-13 3"/>
+            <path d="M33 49l-4-3M33 55l-5-1M36 43l-3-4M67 49l4-3M67 55l5-1M64 43l3-4"/>
+          </g>
+          <text x="50" y="61" text-anchor="middle" font-family="Playfair Display,serif" font-style="italic" font-size="28" fill="#2f0408" opacity=".75">V</text>
+          <text x="49.3" y="60.3" text-anchor="middle" font-family="Playfair Display,serif" font-style="italic" font-size="28" fill="#b2545a" opacity=".55">V</text>
+        </svg>
+      </button>
+      <div class="hint h1">Bấm vô thư<svg viewBox="0 0 56 34"><path d="M2 2c14 2 30 10 40 26m0 0l-8-3m8 3l1-8"/></svg></div>
+      <div class="hint h2">Bấm vô hình<svg viewBox="0 0 56 34"><path d="M54 2c-14 2-30 10-40 26m0 0l8-3m-8 3l-1-8"/></svg></div>
+      <div class="hint h3">Bấm dấu sáp<br>để gấp thư lại<svg viewBox="0 0 56 34"><path d="M4 30c16 0 32-8 46-24m0 0l-8 1m8-1l-1 8"/></svg></div>
+    </div>
+    <p class="tip">(Chạm vào dấu sáp để mở thư nhé)</p>
+  </div>
+</main>
+
+<style>
+.view{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:clamp(10px,3vw,34px) clamp(10px,3vw,34px) 76px;background:#4b1518 url(img/bg.jpg) center/cover;opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
+.view.on{opacity:1;visibility:visible;transition:opacity .5s}
+.view img{display:block;max-width:100%;max-height:calc(100vh - 100px);object-fit:contain;transform:scale(.94) translateY(16px);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.view.on img{transform:none}
+#letter img{-webkit-mask-image:radial-gradient(ellipse 60% 62% at 50% 50%,#000 78%,transparent 100%);mask-image:radial-gradient(ellipse 60% 62% at 50% 50%,#000 78%,transparent 100%)}
+#photo img{box-shadow:0 24px 50px rgba(20,0,0,.5);border-radius:3px}
+.backbtn{position:fixed;left:max(16px,3vw);bottom:18px;z-index:30;display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 18px 6px 14px;border-radius:999px;background:var(--wine);border:1px solid #8d2a31;font-size:20px;font-weight:600;box-shadow:0 6px 18px rgba(0,0,0,.35);opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
+.backbtn.on{opacity:1;visibility:visible;transition:opacity .4s}
+.backbtn svg{width:20px;height:16px}
+</style>
+<section class="view" id="letter" aria-label="Lá thư">
+  <picture>
+    <source media="(max-aspect-ratio: 1/1)" srcset="img/letter_tall.jpg">
+    <img src="img/letter_wide.jpg" alt="Lá thư chúc mừng sinh nhật Vy từ Cường">
+  </picture>
+</section>
+<section class="view" id="photo" aria-label="Ảnh photobooth">
+  <img src="img/booth.jpg" alt="Ảnh photobooth Happy Birthday Tường Vy">
+</section>
+<button class="backbtn" id="back"><svg viewBox="0 0 20 16"><path d="M19 8H3m0 0l6-6M3 8l6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Back!</button>
+
+<script>
+{
+  const body = document.body, seal = document.getElementById('seal'), back = document.getElementById('back');
+  const views = {letter: document.getElementById('letter'), photo: document.getElementById('photo')};
+  let state = 'closed', t;
+
+  function setState(s) {
+    state = s;
+    clearTimeout(t);
+    body.classList.toggle('open', s !== 'closed');
+    if (s === 'open') t = setTimeout(() => body.classList.add('ready'), 1300);
+    else if (s === 'closed') body.classList.remove('ready');
+    for (const k in views) views[k].classList.toggle('on', k === s);
+    back.classList.toggle('on', s !== 'closed');
+    seal.setAttribute('aria-label', s === 'closed' ? 'Mở thư' : 'Gấp thư lại');
+  }
+
+  seal.addEventListener('click', () => setState(state === 'closed' ? 'open' : 'closed'));
+  document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => {
+    if (state === 'open') setState(b.dataset.go);
+  }));
+  back.addEventListener('click', () => setState(state === 'open' ? 'closed' : 'open'));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && state !== 'closed') back.click();
+  });
+}
+</script>
+</body>
+</html>
